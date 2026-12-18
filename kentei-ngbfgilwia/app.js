@@ -14,9 +14,9 @@
   var LETTERS = ["A", "B", "C"];
   var KEY = "iwami_kentei_20261128_r2"; // 2026-11-26 運営に解き直してもらうため名前を変えた（前の解答は読まない）
   var RESET_VALUE = "ooda1128";
-  // 確認期間中は true：結果画面のいちばん下に「もう1回解く」を出す（運営が何回も試すため・2026-11-26 kacky 指示でこれだけ残す）
-  // ⚠️ 本番（11/28）の直前に必ず false にする。false で「もう1回解く」が消え、1回解いたら結果画面のまま
-  var RETRY_BUTTON = false;
+  // true：結果画面のいちばん下に「もう1回解く」を出す。false で消え、1回解いたら結果画面のまま（11/28 の本番は false だった）
+  // 2026-12-18 kacky 指示：マルシェが終わり、URL を配って何回でも解けるようにするため true に戻した
+  var RETRY_BUTTON = true;
   var COOKIE_PATH = location.pathname.replace(/[^/]*$/, "") || "/";
 
   var app = document.getElementById("app");
@@ -507,7 +507,7 @@
           '<div class="marks"><p class="marks__title">答え合わせ</p>' + marks + "</div>" +
           '<p class="result-foot">石見銀山世界遺産センター 制作の問題より</p>' +
           (RETRY_BUTTON
-            ? '<div class="retry"><p class="retry__label">― 確認用（本番前に消えます）―</p>' +
+            ? '<div class="retry">' +
               '<button type="button" class="btn btn--retry" id="retry">もう1回解く</button></div>'
             : "") +
         "</div>" +
